@@ -1,0 +1,36 @@
+{
+  "baseline": {
+    "ready_status": 200,
+    "ask_status": 200
+  },
+  "during_outage": {
+    "ready_status": 503,
+    "ready_body": {
+      "status": "not_ready",
+      "qdrant": {
+        "ok": false,
+        "detail": "Unreachable (ResponseHandlingException)"
+      },
+      "ollama": {
+        "ok": true,
+        "detail": "Model 'nomic-embed-text' available"
+      },
+      "collection_points": null,
+      "llm_provider": "ollama",
+      "llm_model": "qwen2.5:1.5b",
+      "llm_configured": true
+    },
+    "ask_status": 503,
+    "ask_body": {
+      "error": "service_unavailable",
+      "service": "qdrant",
+      "detail": "Vector database unreachable or query failed"
+    }
+  },
+  "recovery": {
+    "recovery_seconds_after_start": 5.49,
+    "total_test_outage_seconds": 13.45,
+    "ready_status": 200,
+    "ask_status": 200
+  }
+}

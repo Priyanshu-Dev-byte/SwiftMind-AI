@@ -1,0 +1,376 @@
+{
+  "timestamp_utc": "2026-12-25T08:28:17.615448+00:00",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "questions": 5,
+  "expected_slug_hit_rate_at_5": "5/5",
+  "inline_citation_rate": "5/5",
+  "invalid_citation_count": 0,
+  "all_official_urls": true,
+  "latency_ms": {
+    "retrieval_mean": 79.14,
+    "generation_mean": 4199.8,
+    "total_mean": 4278.95,
+    "total_min": 2123.72,
+    "total_max": 6116.22
+  },
+  "memory_before": {
+    "swiftmind-backend": "101.9MiB / 512MiB",
+    "swiftmind-qdrant": "70.38MiB / 512MiB",
+    "swiftmind-ollama": "688.6MiB / 4GiB",
+    "swiftmind-frontend": "9.66MiB / 128MiB"
+  },
+  "memory_after": {
+    "swiftmind-backend": "101.8MiB / 512MiB",
+    "swiftmind-qdrant": "70.74MiB / 512MiB",
+    "swiftmind-ollama": "689.6MiB / 4GiB",
+    "swiftmind-frontend": "9.875MiB / 128MiB"
+  },
+  "results": [
+    {
+      "question": "How do Swift actors prevent data races?",
+      "expected_slug": "concurrency",
+      "expected_in_top5": true,
+      "has_inline_citation": true,
+      "cited_indices": [
+        2,
+        3,
+        4
+      ],
+      "invalid_indices": [],
+      "all_official_urls": true,
+      "wall_ms": 2151.8,
+      "response": {
+        "answer": "Swift actors prevent data races using the following mechanisms and guarantees:\n\n1. **Restricting Access to Mutable State:** Actors allow only one task to access their mutable state at a time, ensuring that code in multiple tasks can safely interact with the same actor instance [3]. An actor runs only one piece of code at a time [4].\n2. **Actor Isolation:** The properties and local state of an actor are isolated to that actor [4]. Code outside an actor cannot access the actor's properties directly; attempting to do so results in a compile-time error [4]. \n3. **Asynchronous Access with `await`:** When code outside an actor accesses a property or method of the actor, it must use `await` to mark a potential suspension point [3][4]. If another task is already interacting with the actor, the incoming code suspends while it waits to access the actor's state [3]. In contrast, code running inside the actor accesses its own state directly without `await` [3].\n4. **Sequential Execution Without Interruption:** Code inside an actor that does not contain potential suspension points (i.e., no `await`) runs sequentially without the possibility of being interrupted by other concurrent code. This allows synchronous methods within an actor to safely perform temporary updates or manipulate inconsistent state without other parts of the program observing those intermediate states [2][4].",
+        "citations": [
+          {
+            "index": 1,
+            "title": "Concurrency",
+            "section": "Isolation",
+            "doc_type": "Language Guide",
+            "source_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/#Isolation",
+            "score": 0.7338,
+            "snippet": "The previous sections discuss approaches for splitting up concurrent work. That work can involve changing shared data, such as an app's UI. If different parts of your code can modify the same data at the same time, th..."
+          },
+          {
+            "index": 2,
+            "title": "Concurrency",
+            "section": "Actors",
+            "doc_type": "Language Guide",
+            "source_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/#Actors",
+            "score": 0.7098,
+            "snippet": "The code above converts the array of measurements, one at a time. While the map operation is in progress, some temperatures are in Fahrenheit and others are in Celsius. However, because none of the code includes `awai..."
+          },
+          {
+            "index": 3,
+            "title": "Concurrency",
+            "section": "Actors",
+            "doc_type": "Language Guide",
+            "source_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/#Actors",
+            "score": 0.7042,
+            "snippet": "Swift provides the main actor for you --- you can also define your own actors. Actors let you safely share information between concurrent code.  Like classes, actors are reference types, so the comparison of value typ..."
+          },
+          {
+            "index": 4,
+            "title": "Concurrency",
+            "section": "Actors",
+            "doc_type": "Language Guide",
+            "source_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/#Actors",
+            "score": 0.7017,
+            "snippet": "If code outside the actor tries to access those properties directly, like accessing a structure or class's properties, you'll get a compile-time error. For example:  ```swift print(logger.max)  // Error ```  Accessing..."
+          },
+          {
+            "index": 5,
+            "title": "Concurrency",
+            "section": "The Main Actor",
+            "doc_type": "Language Guide",
+            "source_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/#The-Main-Actor",
+            "score": 0.6858,
+            "snippet": "An actor is an object that protects access to mutable data by forcing code to take turns accessing that data. The most important actor in many programs is the *main actor*. In an app, the main actor protects all of th..."
+          }
+        ],
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "retrieval_ms": 40.46,
+        "generation_ms": 2083.25,
+        "total_ms": 2123.72
+      }
+    },
+    {
+      "question": "What is the difference between a struct and a class in Swift?",
+      "expected_slug": "classesandstructures",
+      "expected_in_top5": true,
+      "has_inline_citation": true,
+      "cited_indices": [
+        1,
+        4
+      ],
+      "invalid_indices": [],
+      "all_official_urls": true,
+      "wall_ms": 2170.59,
+      "response": {
+        "answer": "Based on the official Swift documentation, structures and classes share many common capabilities, but classes have additional capabilities that structures do not [1]. \n\n### Common Capabilities\nBoth structures and classes can:\n- Define properties to store values [1]\n- Define methods to provide functionality [1]\n- Define subscripts to provide access to their values using subscript syntax [1]\n- Define initializers to set up their initial state [1]\n- Be extended to expand their functionality beyond a default implementation [1]\n- Conform to protocols to provide standard functionality of a certain kind [1]\n\n### Additional Capabilities of Classes\nClasses have several capabilities that structures lack, which come at the cost of increased complexity [1]:\n- **Inheritance:** Enables one class to inherit the characteristics of another [1]. (Note: Structure types cannot inherit from classes, enumerations, or other structures [4]).\n- **Type casting:** Enables you to check and interpret the type of a class instance at runtime [1].\n- **Deinitializers:** Enable an instance of a class to free up any resources it has assigned [1]. (Structure declarations cannot contain deinitializers [4]).\n- **Reference counting:** Allows more than one reference to a class instance [1].\n\n### Guidelines for Use\nAs a general guideline, the documentation recommends preferring structures because they are easier to reason about, while using classes when they are appropriate or necessary [1]. In practice, most custom types you define will be structures and enumerations [1].",
+        "citations": [
+          {
+            "index": 1,
+            "title": "Structures and Classes",
+            "section": "Comparing Structures and Classes",
+            "doc_type": "Language Guide",
+            "source_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/classesandstructures/#Comparing-Structures-and-Classes",
+            "score": 0.825,
+            "snippet": "Structures and classes in Swift have many things in common. Both can:  - Define properties to store values - Define methods to provide functionality - Define subscripts to provide access to their values using subscrip..."
+          },
+          {
+            "index": 2,
+            "title": "Structures and Classes",
+            "section": "Definition Syntax",
+            "doc_type": "Language Guide",
+            "source_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/classesandstructures/#Definition-Syntax",
+            "score": 0.8153,
+            "snippet": "Structures and classes have a similar definition syntax. You introduce structures with the `struct` keyword and classes with the `class` keyword. Both place their entire definition within a pair of braces:  ```swift s..."
+          },
+          {
+            "index": 3,
+            "title": "Structures and Classes",
+            "section": "",
+            "doc_type": "Language Guide",
+            "source_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/classesandstructures/",
+            "score": 0.8065,
+            "snippet": "Model custom types that encapsulate data.  *Structures* and *classes* are general-purpose, flexible constructs that become the building blocks of your program's code. You define properties and methods to add functiona..."
+          },
+          {
+            "index": 4,
+            "title": "Declarations",
+            "section": "Structure Declaration",
+            "doc_type": "Language Reference",
+            "source_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/declarations/#Structure-Declaration",
+            "score": 0.7598,
+            "snippet": "A *structure declaration* introduces a named structure type into your program. Structure declarations are declared using the `struct` keyword and have the following form:  ```swift struct <#structure name#>: <#adopted..."
+          },
+          {
+            "index": 5,
+            "title": "A Swift Tour",
+            "section": "Objects and Classes",
+            "doc_type": "Guided Tour",
+            "source_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/guidedtour/#Objects-and-Classes",
+            "score": 0.7522,
+            "snippet": "Use `class` followed by the class's name to create a class. A property declaration in a class is written the same way as a constant or variable declaration, except that it's in the context of a class. Likewise, method..."
+          }
+        ],
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "retrieval_ms": 186.55,
+        "generation_ms": 1976.04,
+        "total_ms": 2162.59
+      }
+    },
+    {
+      "question": "When should I use weak vs unowned references in ARC?",
+      "expected_slug": "automaticreferencecounting",
+      "expected_in_top5": true,
+      "has_inline_citation": true,
+      "cited_indices": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "invalid_indices": [],
+      "all_official_urls": true,
+      "wall_ms": 6120.58,
+      "response": {
+        "answer": "Based on the official Swift documentation, you should choose between weak and unowned references based on the lifetime relationship between the instances:\n\n### **Use a Weak Reference When:**\n* The other instance has a **shorter lifetime**\u2014meaning it can be deallocated first (i.e., it can become `nil` at some point in its lifetime) [2][3].\n* Because the referenced instance can become `nil`, weak references are always declared as variables of an optional type (`var`) [2]. \n* ARC automatically sets a weak reference to `nil` when the instance it refers to is deallocated [2].\n* *Example:* An `Apartment` having a `tenant` (`Person`), because an apartment may have no tenant at some point during its lifetime [3].\n* *In closures:* Define a capture as a weak reference when the captured reference may become `nil` in the future [5].\n\n### **Use an Unowned Reference When:**\n* The other instance has the **same lifetime or a longer lifetime** [1][3].\n* Unlike a weak reference, an unowned reference is expected to *always* have a value, so it is non-optional by default and ARC never sets it to `nil` [1]. \n* You must be sure that the reference always refers to an instance that hasn't been deallocated; accessing an unowned reference after its instance has been deallocated results in a runtime error [1].\n* *Example:* A `CreditCard` referring to its `Customer`, because a credit card will always be associated with a customer and a `CreditCard` instance never outlives the `Customer` it refers to [1].\n* *In closures:* Define a capture as an unowned reference when the closure and the instance it captures will always refer to each other and will always be deallocated at the same time [5].\n\n### **Unowned Optional References:**\nYou can also mark an optional reference to a class as unowned using an unowned optional reference [4]. In this case, you are responsible for making sure it always refers to a valid object or is set to `nil` [4].",
+        "citations": [
+          {
+            "index": 1,
+            "title": "Automatic Reference Counting",
+            "section": "Unowned References",
+            "doc_type": "Language Guide",
+            "source_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/automaticreferencecounting/#Unowned-References",
+            "score": 0.8129,
+            "snippet": "Like a weak reference, an *unowned reference* doesn't keep a strong hold on the instance it refers to. Unlike a weak reference, however, an unowned reference is used when the other instance has the same lifetime or a..."
+          },
+          {
+            "index": 2,
+            "title": "Automatic Reference Counting",
+            "section": "Weak References",
+            "doc_type": "Language Guide",
+            "source_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/automaticreferencecounting/#Weak-References",
+            "score": 0.8006,
+            "snippet": "A *weak reference* is a reference that doesn't keep a strong hold on the instance it refers to, and so doesn't stop ARC from disposing of the referenced instance. This behavior prevents the reference from becoming par..."
+          },
+          {
+            "index": 3,
+            "title": "Automatic Reference Counting",
+            "section": "Resolving Strong Reference Cycles Between Class Instances",
+            "doc_type": "Language Guide",
+            "source_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/automaticreferencecounting/#Resolving-Strong-Reference-Cycles-Between-Class-Instances",
+            "score": 0.7732,
+            "snippet": "Swift provides two ways to resolve strong reference cycles when you work with properties of class type: weak references and unowned references.  Weak and unowned references enable one instance in a reference cycle to..."
+          },
+          {
+            "index": 4,
+            "title": "Automatic Reference Counting",
+            "section": "Unowned Optional References",
+            "doc_type": "Language Guide",
+            "source_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/automaticreferencecounting/#Unowned-Optional-References",
+            "score": 0.7636,
+            "snippet": "You can mark an optional reference to a class as unowned. In terms of the ARC ownership model, an unowned optional reference and a weak reference can both be used in the same contexts. The difference is that when you..."
+          },
+          {
+            "index": 5,
+            "title": "Automatic Reference Counting",
+            "section": "Weak and Unowned References",
+            "doc_type": "Language Guide",
+            "source_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/automaticreferencecounting/#Weak-and-Unowned-References",
+            "score": 0.7496,
+            "snippet": "Define a capture in a closure as an unowned reference when the closure and the instance it captures will always refer to each other, and will always be deallocated at the same time.  Conversely, define a capture as a..."
+          }
+        ],
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "retrieval_ms": 48.41,
+        "generation_ms": 6067.81,
+        "total_ms": 6116.22
+      }
+    },
+    {
+      "question": "How does optional chaining work in Swift?",
+      "expected_slug": "optionalchaining",
+      "expected_in_top5": true,
+      "has_inline_citation": true,
+      "cited_indices": [
+        1,
+        2,
+        5
+      ],
+      "invalid_indices": [],
+      "all_official_urls": true,
+      "wall_ms": 5502.0,
+      "response": {
+        "answer": "**Optional chaining** is a process used in Swift to query and call properties, methods, and subscripts on an optional value that might currently be `nil`, without needing to explicitly unwrap it first [1][2].\n\n### How It Works\n* **Success or Failure:** If the optional contains a value, the property, method, or subscript call succeeds. If the optional is `nil`, the call returns `nil` [1]. \n* **Graceful Failure:** Multiple queries can be chained together, and the entire chain fails gracefully if any link in the chain evaluates to `nil` [1].\n* **Syntax:** You specify optional chaining by placing a question mark (`?`) after the optional value where you wish to call a property, method, or subscript (if the optional is non-`nil`) [2]. \n\n### Return Value\nTo reflect the fact that optional chaining can be called on a `nil` value, the result of an optional chaining call is **always an optional value**, even if the property, method, or subscript you are querying returns a non-optional value [2]. \n* For example, a property that normally returns an `Int` will return an `Int?` when accessed through optional chaining [2].\n* You can check whether an optional chaining call was successful by checking if the returned optional contains a value or is `nil` [2].\n\n### Example\nUsing the `Person` and `Residence` classes from the documentation:\n\n```swift\nclass Person {\n    var residence: Residence?\n}\n\nclass Residence {\n    var numberOfRooms = 1\n}\n\nlet john = Person()\n```\n\nBecause `john.residence` is `nil` by default, trying to access `numberOfRooms` using optional chaining fails gracefully and returns `nil` [2]:\n\n```swift\nif let roomCount = john.residence?.numberOfRooms {\n    print(\"John's residence has \\(roomCount) room(s).\")\n} else {\n    print(\"Unable to retrieve the number of rooms.\")\n}\n// Prints \"Unable to retrieve the number of rooms.\"\n```\n\nIf you assign a `Residence` instance to `john.residence`, the optional chain succeeds and returns an `Int?` containing the value [2][5]:\n\n```swift\njohn.residence = Residence()\n\nif let roomCount = john.residence?.numberOfRooms {\n    print(\"John's residence has \\(roomCount) room(s).\")\n} else {\n    print(\"Unable to retrieve the number of rooms.\")\n}\n// Prints \"John's residence has 1 room(s).\"\n```\n\n### Comparison to Forced Unwrapping\nOptional chaining is similar to placing an exclamation point (`!`) after an optional value to force unwrap it [2]. However, the main difference is that optional chaining fails gracefully when the optional is `nil`, whereas forced unwrapping triggers a runtime error when the optional is `nil` [2].",
+        "citations": [
+          {
+            "index": 1,
+            "title": "Optional Chaining",
+            "section": "",
+            "doc_type": "Language Guide",
+            "source_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/optionalchaining/",
+            "score": 0.8536,
+            "snippet": "Access members of an optional value without unwrapping.  *Optional chaining* is a process for querying and calling properties, methods, and subscripts on an optional that might currently be `nil`. If the optional cont..."
+          },
+          {
+            "index": 2,
+            "title": "Optional Chaining",
+            "section": "Optional Chaining as an Alternative to Forced Unwrapping",
+            "doc_type": "Language Guide",
+            "source_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/optionalchaining/#Optional-Chaining-as-an-Alternative-to-Forced-Unwrapping",
+            "score": 0.8402,
+            "snippet": "You specify optional chaining by placing a question mark (`?`) after the optional value on which you wish to call a property, method or subscript if the optional is non-`nil`. This is very similar to placing an exclam..."
+          },
+          {
+            "index": 3,
+            "title": "Optional Chaining",
+            "section": "Calling Methods Through Optional Chaining",
+            "doc_type": "Language Guide",
+            "source_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/optionalchaining/#Calling-Methods-Through-Optional-Chaining",
+            "score": 0.8307,
+            "snippet": "```swift if (john.residence?.address = someAddress) != nil {     print(\"It was possible to set the address.\") } else {     print(\"It was not possible to set the address.\") } // Prints \"It was not possible to set the a..."
+          },
+          {
+            "index": 4,
+            "title": "Optional Chaining",
+            "section": "Accessing Subscripts of Optional Type",
+            "doc_type": "Language Guide",
+            "source_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/optionalchaining/#Accessing-Subscripts-of-Optional-Type",
+            "score": 0.8301,
+            "snippet": "If a subscript returns a value of optional type --- such as the key subscript of Swift's `Dictionary` type --- place a question mark *after* the subscript's closing bracket to chain on its optional return value:  ```s..."
+          },
+          {
+            "index": 5,
+            "title": "Optional Chaining",
+            "section": "Optional Chaining as an Alternative to Forced Unwrapping",
+            "doc_type": "Language Guide",
+            "source_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/optionalchaining/#Optional-Chaining-as-an-Alternative-to-Forced-Unwrapping",
+            "score": 0.8272,
+            "snippet": "You can assign a `Residence` instance to `john.residence`, so that it no longer has a `nil` value:  ```swift john.residence = Residence() ```  `john.residence` now contains an actual `Residence` instance, rather than..."
+          }
+        ],
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "retrieval_ms": 41.3,
+        "generation_ms": 5454.64,
+        "total_ms": 5495.95
+      }
+    },
+    {
+      "question": "What are associated types in Swift protocols?",
+      "expected_slug": "generics",
+      "expected_in_top5": true,
+      "has_inline_citation": true,
+      "cited_indices": [
+        1,
+        2
+      ],
+      "invalid_indices": [],
+      "all_official_urls": true,
+      "wall_ms": 5500.2,
+      "response": {
+        "answer": "Based on the official Swift documentation, here is what associated types are in Swift protocols:\n\n* **Definition and Purpose:** An associated type provides a placeholder alias for a type that is used as part of a protocol's declaration [1]. It allows a protocol to define requirements\u2014such as the type of values a container stores or returns\u2014without needing to know what that specific type will be beforehand [2]. \n* **Relationship to `Self`:** Associated types are similar to type parameters in generic parameter clauses, but they are specifically associated with `Self` in the protocol where they are declared (with `Self` representing the eventual type that conforms to the protocol) [1].\n* **Declaration:** Protocols declare associated types using the `associatedtype` keyword [1]. \n* **Adding Constraints:** You can use a generic `where` clause in a protocol declaration to add constraints to an associated type inherited from another protocol without redeclaring it [1]. For example:\n\n```swift\nprotocol SomeProtocol {\n    associatedtype SomeType\n}\n\nprotocol SubProtocolB: SomeProtocol where SomeType: Equatable { }\n```",
+        "citations": [
+          {
+            "index": 1,
+            "title": "Declarations",
+            "section": "Protocol Associated Type Declaration",
+            "doc_type": "Language Reference",
+            "source_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/declarations/#Protocol-Associated-Type-Declaration",
+            "score": 0.8292,
+            "snippet": "Protocols declare associated types using the `associatedtype` keyword. An associated type provides an alias for a type that's used as part of a protocol's declaration. Associated types are similar to type parameters i..."
+          },
+          {
+            "index": 2,
+            "title": "Generics",
+            "section": "Associated Types in Action",
+            "doc_type": "Language Guide",
+            "source_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/generics/#Associated-Types-in-Action",
+            "score": 0.7931,
+            "snippet": "Here's an example of a protocol called `Container`, which declares an associated type called `Item`:  ```swift protocol Container {     associatedtype Item     mutating func append(_ item: Item)     var count: Int { g..."
+          },
+          {
+            "index": 3,
+            "title": "Declarations",
+            "section": "Protocol Declaration",
+            "doc_type": "Language Reference",
+            "source_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/declarations/#Protocol-Declaration",
+            "score": 0.7919,
+            "snippet": "A *protocol declaration* introduces a named protocol type into your program. Protocol declarations are declared using the `protocol` keyword and have the following form:  ```swift protocol <#protocol name#>: <#inherit..."
+          },
+          {
+            "index": 4,
+            "title": "Types",
+            "section": "Protocol Composition Type",
+            "doc_type": "Language Reference",
+            "source_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/types/#Protocol-Composition-Type",
+            "score": 0.7904,
+            "snippet": "A *protocol composition type* defines a type that conforms to each protocol in a list of specified protocols, or a type that's a subclass of a given class and conforms to each protocol in a list of specified protocols..."
+          },
+          {
+            "index": 5,
+            "title": "Generics",
+            "section": "Extending an Existing Type to Specify an Associated Type",
+            "doc_type": "Language Guide",
+            "source_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/generics/#Extending-an-Existing-Type-to-Specify-an-Associated-Type",
+            "score": 0.7871,
+            "snippet": "You can extend an existing type to add conformance to a protocol, as described in Adding Protocol Conformance with an Extension (Protocols). This includes a protocol with an associated type.  Swift's `Array` type alre..."
+          }
+        ],
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "retrieval_ms": 78.96,
+        "generation_ms": 5417.28,
+        "total_ms": 5496.25
+      }
+    }
+  ]
+}

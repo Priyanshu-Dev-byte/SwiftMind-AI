@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" font-family="Inter,Segoe UI,system-ui,sans-serif">
+<rect width="760" height="270" rx="14" fill="#09090b" stroke="#27272a"/>
+<text x="28" y="38" fill="#fafafa" font-size="16" font-weight="600">Docker Image Size Optimization (Measured Disk Footprint)</text>
+<text x="28" y="58" fill="#a1a1aa" font-size="12">Backend reduced by 81.4% on disk (5.38× smaller) and 84.0% compressed transfer size</text>
+<text x="28" y="113" fill="#e4e4e7" font-size="13" font-weight="500">Backend (naive)</text>
+<rect x="215" y="95" width="420" height="26" rx="6" fill="#18181b"/>
+<rect x="215" y="95" width="390.7" height="26" rx="6" fill="#ef4444"/>
+<text x="649" y="113" fill="#fafafa" font-size="12" font-weight="600">1,953 MiB (546.0 MB zip)</text>
+<text x="28" y="163" fill="#e4e4e7" font-size="13" font-weight="500">Backend (multi-stage)</text>
+<rect x="215" y="145" width="420" height="26" rx="6" fill="#18181b"/>
+<rect x="215" y="145" width="72.6" height="26" rx="6" fill="#f97316"/>
+<text x="649" y="163" fill="#fafafa" font-size="12" font-weight="600">363 MiB (87.3 MB zip)</text>
+<text x="28" y="213" fill="#e4e4e7" font-size="13" font-weight="500">Frontend (nginx-unpriv)</text>
+<rect x="215" y="195" width="420" height="26" rx="6" fill="#18181b"/>
+<rect x="215" y="195" width="14.2" height="26" rx="6" fill="#22c55e"/>
+<text x="649" y="213" fill="#fafafa" font-size="12" font-weight="600">71 MiB (21.2 MB zip)</text>
+<text x="28" y="246" fill="#71717a" font-size="11">Source: benchmark_results/docker_metrics.json · Host: Docker Engine 29.8.1 (overlayfs)</text>
+</svg>

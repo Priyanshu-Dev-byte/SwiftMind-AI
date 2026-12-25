@@ -1,0 +1,183 @@
+{
+  "timestamp_utc": "2026-12-24T17:42:49.863128+00:00",
+  "url": "http://localhost:8000",
+  "provider": "mock",
+  "questions_requested": 50,
+  "questions_succeeded": 50,
+  "questions_failed": 0,
+  "latency_ms": {
+    "retrieval_mean": 42.99,
+    "retrieval_p50": 40.22,
+    "retrieval_p95": 65.89,
+    "retrieval_p99": 70.37,
+    "total_mean": 43.06,
+    "total_p50": 40.3,
+    "total_p95": 65.95,
+    "wall_mean": 52.29
+  },
+  "memory_before_mib": {
+    "swiftmind-backend": 102.2,
+    "swiftmind-qdrant": 44.88,
+    "swiftmind-ollama": 956.3,
+    "swiftmind-frontend": 10.1
+  },
+  "memory_after_mib": {
+    "swiftmind-backend": 102.7,
+    "swiftmind-qdrant": 46.16,
+    "swiftmind-ollama": 957.3,
+    "swiftmind-frontend": 9.87
+  },
+  "memory_peak_mib": {
+    "swiftmind-backend": 102.7,
+    "swiftmind-qdrant": 46.25,
+    "swiftmind-ollama": 957.3,
+    "swiftmind-frontend": 10.1
+  },
+  "samples": [
+    {
+      "after_question": 10,
+      "stats": {
+        "swiftmind-backend": {
+          "mem_usage_raw": "102.2MiB / 512MiB",
+          "mem_mib": 102.2,
+          "mem_percent": "19.96%",
+          "cpu_percent": "0.20%"
+        },
+        "swiftmind-qdrant": {
+          "mem_usage_raw": "45.73MiB / 512MiB",
+          "mem_mib": 45.73,
+          "mem_percent": "8.93%",
+          "cpu_percent": "0.07%"
+        },
+        "swiftmind-ollama": {
+          "mem_usage_raw": "956.5MiB / 4GiB",
+          "mem_mib": 956.5,
+          "mem_percent": "23.35%",
+          "cpu_percent": "0.00%"
+        },
+        "swiftmind-frontend": {
+          "mem_usage_raw": "9.891MiB / 128MiB",
+          "mem_mib": 9.89,
+          "mem_percent": "7.73%",
+          "cpu_percent": "0.00%"
+        }
+      }
+    },
+    {
+      "after_question": 20,
+      "stats": {
+        "swiftmind-backend": {
+          "mem_usage_raw": "102.2MiB / 512MiB",
+          "mem_mib": 102.2,
+          "mem_percent": "19.96%",
+          "cpu_percent": "0.29%"
+        },
+        "swiftmind-qdrant": {
+          "mem_usage_raw": "45.95MiB / 512MiB",
+          "mem_mib": 45.95,
+          "mem_percent": "8.97%",
+          "cpu_percent": "0.16%"
+        },
+        "swiftmind-ollama": {
+          "mem_usage_raw": "957.1MiB / 4GiB",
+          "mem_mib": 957.1,
+          "mem_percent": "23.37%",
+          "cpu_percent": "0.00%"
+        },
+        "swiftmind-frontend": {
+          "mem_usage_raw": "9.852MiB / 128MiB",
+          "mem_mib": 9.85,
+          "mem_percent": "7.70%",
+          "cpu_percent": "0.00%"
+        }
+      }
+    },
+    {
+      "after_question": 30,
+      "stats": {
+        "swiftmind-backend": {
+          "mem_usage_raw": "102.2MiB / 512MiB",
+          "mem_mib": 102.2,
+          "mem_percent": "19.96%",
+          "cpu_percent": "0.18%"
+        },
+        "swiftmind-qdrant": {
+          "mem_usage_raw": "46.01MiB / 512MiB",
+          "mem_mib": 46.01,
+          "mem_percent": "8.99%",
+          "cpu_percent": "0.03%"
+        },
+        "swiftmind-ollama": {
+          "mem_usage_raw": "956.6MiB / 4GiB",
+          "mem_mib": 956.6,
+          "mem_percent": "23.36%",
+          "cpu_percent": "0.00%"
+        },
+        "swiftmind-frontend": {
+          "mem_usage_raw": "9.848MiB / 128MiB",
+          "mem_mib": 9.85,
+          "mem_percent": "7.69%",
+          "cpu_percent": "0.00%"
+        }
+      }
+    },
+    {
+      "after_question": 40,
+      "stats": {
+        "swiftmind-backend": {
+          "mem_usage_raw": "102.2MiB / 512MiB",
+          "mem_mib": 102.2,
+          "mem_percent": "19.95%",
+          "cpu_percent": "0.28%"
+        },
+        "swiftmind-qdrant": {
+          "mem_usage_raw": "46.2MiB / 512MiB",
+          "mem_mib": 46.2,
+          "mem_percent": "9.02%",
+          "cpu_percent": "0.06%"
+        },
+        "swiftmind-ollama": {
+          "mem_usage_raw": "956.7MiB / 4GiB",
+          "mem_mib": 956.7,
+          "mem_percent": "23.36%",
+          "cpu_percent": "0.00%"
+        },
+        "swiftmind-frontend": {
+          "mem_usage_raw": "9.867MiB / 128MiB",
+          "mem_mib": 9.87,
+          "mem_percent": "7.71%",
+          "cpu_percent": "0.00%"
+        }
+      }
+    },
+    {
+      "after_question": 50,
+      "stats": {
+        "swiftmind-backend": {
+          "mem_usage_raw": "102.7MiB / 512MiB",
+          "mem_mib": 102.7,
+          "mem_percent": "20.07%",
+          "cpu_percent": "0.19%"
+        },
+        "swiftmind-qdrant": {
+          "mem_usage_raw": "46.25MiB / 512MiB",
+          "mem_mib": 46.25,
+          "mem_percent": "9.03%",
+          "cpu_percent": "2.51%"
+        },
+        "swiftmind-ollama": {
+          "mem_usage_raw": "957.3MiB / 4GiB",
+          "mem_mib": 957.3,
+          "mem_percent": "23.37%",
+          "cpu_percent": "0.00%"
+        },
+        "swiftmind-frontend": {
+          "mem_usage_raw": "9.867MiB / 128MiB",
+          "mem_mib": 9.87,
+          "mem_percent": "7.71%",
+          "cpu_percent": "0.00%"
+        }
+      }
+    }
+  ]
+}

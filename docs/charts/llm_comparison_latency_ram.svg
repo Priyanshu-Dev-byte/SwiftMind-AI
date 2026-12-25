@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" font-family="Inter,Segoe UI,system-ui,sans-serif">
+<rect width="760" height="320" rx="14" fill="#09090b" stroke="#27272a"/>
+<text x="28" y="36" fill="#fafafa" font-size="16" font-weight="600">Head-to-Head: Local Qwen 2.5 1.5B vs Cloud Gemini 3.5 Flash-Lite</text>
+<text x="28" y="55" fill="#a1a1aa" font-size="12">Identical 5 Swift documentation questions · Both achieved 5/5 canonical Top-5 retrieval hit rate</text>
+<text x="28" y="92" fill="#d4d4d8" font-size="13" font-weight="600">Mean Total Latency (seconds, lower is better)</text>
+<text x="28" y="118" fill="#a1a1aa" font-size="12">Qwen 2.5 1.5B (CPU)</text>
+<rect x="190" y="103" width="410" height="20" rx="5" fill="#18181b"/>
+<rect x="190" y="103" width="385.9" height="20" rx="5" fill="#6366f1"/>
+<text x="612" y="118" fill="#fafafa" font-size="12" font-weight="600">75.3 s</text>
+<text x="28" y="146" fill="#a1a1aa" font-size="12">Gemini 3.5 Flash-Lite</text>
+<rect x="190" y="131" width="410" height="20" rx="5" fill="#18181b"/>
+<rect x="190" y="131" width="21.9" height="20" rx="5" fill="#f97316"/>
+<text x="612" y="146" fill="#fb923c" font-size="12" font-weight="600">4.28 s (17.6× faster)</text>
+<text x="28" y="188" fill="#d4d4d8" font-size="13" font-weight="600">Ollama Container RAM (MiB, lower is better)</text>
+<text x="28" y="214" fill="#a1a1aa" font-size="12">Qwen 2.5 1.5B (CPU)</text>
+<rect x="190" y="199" width="410" height="20" rx="5" fill="#18181b"/>
+<rect x="190" y="199" width="368.6" height="20" rx="5" fill="#6366f1"/>
+<text x="612" y="214" fill="#fafafa" font-size="12" font-weight="600">2,697 MiB</text>
+<text x="28" y="242" fill="#a1a1aa" font-size="12">Gemini 3.5 Flash-Lite</text>
+<rect x="190" y="227" width="410" height="20" rx="5" fill="#18181b"/>
+<rect x="190" y="227" width="94.2" height="20" rx="5" fill="#f97316"/>
+<text x="612" y="242" fill="#fb923c" font-size="12" font-weight="600">690 MiB (3.9× less)</text>
+<rect x="28" y="264" width="335" height="28" rx="6" fill="#18181b" stroke="#27272a"/>
+<text x="40" y="282" fill="#d4d4d8" font-size="11.5">Retrieval mean: Qwen 902 ms (swap) vs Gemini 79 ms</text>
+<rect x="378" y="264" width="354" height="28" rx="6" fill="#18181b" stroke="#27272a"/>
+<text x="390" y="282" fill="#86efac" font-size="11.5">Inline [n] citations: Qwen 0/5 vs Gemini 5/5 (0 invalid)</text>
+<text x="28" y="308" fill="#71717a" font-size="11">Sources: benchmark_results/qwen_local_5.json &amp; benchmark_results/gemini_live_5.json</text>
+</svg>

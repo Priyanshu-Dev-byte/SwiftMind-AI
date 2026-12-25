@@ -1,0 +1,23 @@
+# Pull-only second-machine deployment override for SwiftMind AI.
+# Requires NO source code or Dockerfile build on the target host.
+#
+# Usage:
+#   GHCR_OWNER=<lowercase-github-username> IMAGE_TAG=<git-sha-or-version> \
+#     docker compose -f docker-compose.yml -f docker-compose.ghcr.yml up -d
+#
+# PowerShell:
+#   $env:GHCR_OWNER="<lowercase-github-username>"; $env:IMAGE_TAG="<git-sha-or-version>"
+#   docker compose -f docker-compose.yml -f docker-compose.ghcr.yml up -d
+
+services:
+  ingest:
+    image: ghcr.io/${GHCR_OWNER:?Set GHCR_OWNER}/swiftmind-ai-backend:${IMAGE_TAG:-latest}
+    build: !reset null
+
+  backend:
+    image: ghcr.io/${GHCR_OWNER:?Set GHCR_OWNER}/swiftmind-ai-backend:${IMAGE_TAG:-latest}
+    build: !reset null
+
+  frontend:
+    image: ghcr.io/${GHCR_OWNER:?Set GHCR_OWNER}/swiftmind-ai-frontend:${IMAGE_TAG:-latest}
+    build: !reset null

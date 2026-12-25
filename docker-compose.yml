@@ -1,0 +1,187 @@
+name: swiftmind-ai
+
+services:
+  # ---------------------------------------------------------------------------
+  # 1. Qdrant Vector Database (persistent, CPU-optimized)
+  # ---------------------------------------------------------------------------
+  qdrant:
+    image: qdrant/qdrant:v1.13.6
+    container_name: swiftmind-qdrant
+    restart: unless-stopped
+    ports:
+      - "${QDRANT_PORT:-6333}:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    environment:
+      QDRANT__TELEMETRY_DISABLED: "true"
+    mem_limit: 512m
+    cpus: "1.0"
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "bash -c 'exec 3<>/dev/tcp/127.0.0.1/6333 && printf \"GET /readyz HTTP/1.0\\r\\nHost: localhost\\r\\n\\r\\n\" >&3 && grep -q \"200 OK\" <&3'",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+    networks:
+      - swiftmind_net
+
+  # ---------------------------------------------------------------------------
+  # 2. Ollama Embedding (& optional local LLM) Server (CPU-only, 16 GB tuned)
+  # ---------------------------------------------------------------------------
+  ollama:
+    image: ollama/ollama:0.6.8
+    container_name: swiftmind-ollama
+    restart: unless-stopped
+    ports:
+      - "${OLLAMA_PORT:-11434}:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    environment:
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_MAX_LOADED_MODELS: "1"
+      OLLAMA_KEEP_ALIVE: "5m"
+      OMP_NUM_THREADS: "4"
+    mem_limit: 4g
+    cpus: "3.0"
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 10s
+      retries: 6
+      start_period: 15s
+    networks:
+      - swiftmind_net
+
+  # ---------------------------------------------------------------------------
+  # 3. One-shot Model Initializer (pulls nomic-embed-text + optional LLM)
+  # ---------------------------------------------------------------------------
+  ollama-init:
+    image: curlimages/curl:8.12.1
+    container_name: swiftmind-ollama-init
+    restart: "no"
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_BASE_URL: "http://ollama:11434"
+      OLLAMA_EMBED_MODEL: "${OLLAMA_EMBED_MODEL:-nomic-embed-text}"
+      OLLAMA_LLM_MODEL: "${OLLAMA_LLM_MODEL:-qwen2.5:1.5b}"
+      LLM_PROVIDER: "${LLM_PROVIDER:-gemini}"
+      OLLAMA_PULL_LLM: "${OLLAMA_PULL_LLM:-false}"
+    volumes:
+      - ./scripts/ollama-init.sh:/ollama-init.sh:ro
+    entrypoint: ["/bin/sh", "/ollama-init.sh"]
+    networks:
+      - swiftmind_net
+
+  # ---------------------------------------------------------------------------
+  # 4. One-shot Idempotent Swift Documentation Ingestion Job
+  # ---------------------------------------------------------------------------
+  ingest:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: swiftmind-ai-backend:latest
+    container_name: swiftmind-ingest
+    restart: "no"
+    depends_on:
+      qdrant:
+        condition: service_healthy
+      ollama-init:
+        condition: service_completed_successfully
+    command: ["python", "-m", "app.ingest"]
+    environment:
+      OLLAMA_BASE_URL: "http://ollama:11434"
+      OLLAMA_EMBED_MODEL: "${OLLAMA_EMBED_MODEL:-nomic-embed-text}"
+      QDRANT_URL: "http://qdrant:6333"
+      QDRANT_COLLECTION: "${QDRANT_COLLECTION:-swift_docs}"
+      SWIFT_DOCS_ARCHIVE_URL: "${SWIFT_DOCS_ARCHIVE_URL:-https://github.com/swiftlang/swift-book/archive/refs/heads/main.tar.gz}"
+      INGEST_FORCE: "${INGEST_FORCE:-false}"
+      DOCS_CACHE_DIR: "/data/docs_cache"
+      LOG_LEVEL: "${LOG_LEVEL:-INFO}"
+    volumes:
+      - docs_cache:/data/docs_cache
+    mem_limit: 512m
+    cpus: "1.0"
+    networks:
+      - swiftmind_net
+
+  # ---------------------------------------------------------------------------
+  # 5. FastAPI RAG Backend (non-root, multi-stage slim image)
+  # ---------------------------------------------------------------------------
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: swiftmind-ai-backend:latest
+    container_name: swiftmind-backend
+    restart: unless-stopped
+    depends_on:
+      qdrant:
+        condition: service_healthy
+      ollama:
+        condition: service_healthy
+      ingest:
+        condition: service_completed_successfully
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    environment:
+      OLLAMA_BASE_URL: "http://ollama:11434"
+      OLLAMA_EMBED_MODEL: "${OLLAMA_EMBED_MODEL:-nomic-embed-text}"
+      OLLAMA_LLM_MODEL: "${OLLAMA_LLM_MODEL:-qwen2.5:1.5b}"
+      QDRANT_URL: "http://qdrant:6333"
+      QDRANT_COLLECTION: "${QDRANT_COLLECTION:-swift_docs}"
+      TOP_K: "${TOP_K:-5}"
+      LLM_PROVIDER: "${LLM_PROVIDER:-gemini}"
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+      GEMINI_MODEL: "${GEMINI_MODEL:-gemini-3.8-flash}"
+      GEMINI_TIMEOUT_SECONDS: "${GEMINI_TIMEOUT_SECONDS:-60}"
+      ANTHROPIC_API_KEY: "${ANTHROPIC_API_KEY:-}"
+      ANTHROPIC_MODEL: "${ANTHROPIC_MODEL:-claude-3-5-haiku-latest}"
+      CORS_ORIGINS: "http://localhost:${FRONTEND_PORT:-3000},http://localhost:5173"
+      LOG_LEVEL: "${LOG_LEVEL:-INFO}"
+    mem_limit: 512m
+    cpus: "1.0"
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - swiftmind_net
+
+  # ---------------------------------------------------------------------------
+  # 6. React + Vite + Nginx Frontend (unprivileged non-root container)
+  # ---------------------------------------------------------------------------
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: swiftmind-ai-frontend:latest
+    container_name: swiftmind-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${FRONTEND_PORT:-3000}:8080"
+    mem_limit: 128m
+    cpus: "0.5"
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - swiftmind_net
+
+volumes:
+  qdrant_data:
+    name: swiftmind_qdrant_data
+  ollama_data:
+    name: swiftmind_ollama_data
+  docs_cache:
+    name: swiftmind_docs_cache
+
+networks:
+  swiftmind_net:
+    name: swiftmind_net
+    driver: bridge

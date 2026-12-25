@@ -1,0 +1,59 @@
+{
+  "timestamp_utc": "2026-12-24T17:51:10Z",
+  "host": {
+    "cpu": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+    "ram_total_gib": 15.7,
+    "docker_engine": "29.8.1",
+    "docker_vm_cpus": 8,
+    "docker_vm_ram_bytes": 8170143744,
+    "docker_storage_driver": "overlayfs",
+    "gpu": "Intel Iris Xe (CPU-only execution)"
+  },
+  "image_sizes": {
+    "backend_naive": {
+      "tag": "swiftmind-ai-backend:naive",
+      "bytes": 2048139608,
+      "disk_usage": "2.05GB",
+      "content_size_compressed": "546MB",
+      "layers": 10,
+      "user": "root (empty)",
+      "build_seconds": 327.45
+    },
+    "backend_optimized": {
+      "tag": "swiftmind-ai-backend:latest",
+      "bytes": 380475282,
+      "disk_usage": "380MB",
+      "content_size_compressed": "87.3MB",
+      "layers": 8,
+      "user": "appuser (UID 10001)",
+      "build_seconds": 168.08,
+      "cached_rebuild_seconds": 15.07
+    },
+    "backend_reduction_percent_disk": 81.42,
+    "backend_reduction_ratio_disk": "5.38x",
+    "backend_reduction_percent_compressed": 84.01,
+    "frontend_optimized": {
+      "tag": "swiftmind-ai-frontend:latest",
+      "bytes": 74518876,
+      "disk_usage": "74.5MB",
+      "content_size_compressed": "21.2MB",
+      "layers": 11,
+      "user": "101 (nginx unprivileged)",
+      "build_seconds": 125.98
+    },
+    "qdrant": { "image": "qdrant/qdrant:v1.13.6", "disk_usage": "284MB", "content_size": "77.9MB" },
+    "ollama": { "image": "ollama/ollama:0.6.8", "disk_usage": "5.2GB", "content_size": "1.75GB" },
+    "curl_init": { "image": "curlimages/curl:8.12.1", "disk_usage": "41.7MB", "content_size": "12.4MB" }
+  },
+  "volumes": {
+    "swiftmind_ollama_data": "1.26GB",
+    "swiftmind_qdrant_data": "205.9MB",
+    "swiftmind_docs_cache": "1.743MB"
+  },
+  "startup_seconds": {
+    "cold_compose_up_including_pulls_models_and_ingest": 2374.3,
+    "ingest_949_chunks_cpu_seconds": 779.72,
+    "warm_compose_up_skipping_pulls_and_ingest": 35.06,
+    "warm_speedup_factor": "67.7x"
+  }
+}

@@ -1,0 +1,8 @@
+fastapi==0.115.12
+uvicorn[standard]==0.34.2
+pydantic==2.14.4
+pydantic-settings==2.9.1
+httpx==0.28.1
+qdrant-client==1.14.2
+google-genai==3.12.0
+anthropic==0.51.0
