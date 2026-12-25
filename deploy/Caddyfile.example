@@ -1,0 +1,26 @@
+# Caddy reverse-proxy config for SwiftMind AI (Oracle Cloud Always Free)
+# Copy to /etc/caddy/Caddyfile, replace domain and bcrypt password hash.
+#
+# Generate password hash:
+#   caddy hash-password --plaintext 'CHANGE_TO_STRONG_PASSWORD'
+
+swiftmind.YOUR_DOMAIN.com {
+    encode gzip zstd
+
+    # Protect the web UI and free-tier Gemini API quota with Basic Auth
+    basic_auth /* {
+        demo REPLACE_WITH_BCRYPT_HASH_FROM_CADDY
+    }
+
+    # Additional hardening headers
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "SAMEORIGIN"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        -Server
+    }
+
+    # Forward only to the loopback-bound unprivileged Nginx container
+    reverse_proxy 127.0.0.1:3000
+}

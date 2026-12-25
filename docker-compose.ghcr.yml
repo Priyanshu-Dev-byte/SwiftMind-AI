@@ -1,23 +1,51 @@
-# Pull-only second-machine deployment override for SwiftMind AI.
-# Requires NO source code or Dockerfile build on the target host.
+# Pull-only deployment override for Oracle Cloud Always Free (ARM64) or any second host.
+# Requires NO source code builds — pulls prebuilt multi-arch images from GHCR.
 #
 # Usage:
-#   GHCR_OWNER=<lowercase-github-username> IMAGE_TAG=<git-sha-or-version> \
+#   GHCR_OWNER=priyanshu-dev-byte IMAGE_TAG=<git-sha> \
 #     docker compose -f docker-compose.yml -f docker-compose.ghcr.yml up -d
 #
-# PowerShell:
-#   $env:GHCR_OWNER="<lowercase-github-username>"; $env:IMAGE_TAG="<git-sha-or-version>"
-#   docker compose -f docker-compose.yml -f docker-compose.ghcr.yml up -d
+# Security defaults:
+#   - Internal services (qdrant, ollama, backend) bind to 127.0.0.1 only.
+#   - Frontend binds to 127.0.0.1:3000 so Caddy terminates HTTPS + Basic Auth cleanly.
+#   - Local Qwen LLM pull defaults to false to conserve cloud VM RAM & disk.
 
 services:
+  qdrant:
+    ports: !override
+      - "127.0.0.1:${QDRANT_PORT:-6333}:6333"
+
+  ollama:
+    ports: !override
+      - "127.0.0.1:${OLLAMA_PORT:-11434}:11434"
+
+  ollama-init:
+    environment:
+      LLM_PROVIDER: "${LLM_PROVIDER:-gemini}"
+      OLLAMA_PULL_LLM: "${OLLAMA_PULL_LLM:-false}"
+
   ingest:
-    image: ghcr.io/${GHCR_OWNER:?Set GHCR_OWNER}/swiftmind-ai-backend:${IMAGE_TAG:-latest}
+    image: ghcr.io/${GHCR_OWNER:-priyanshu-dev-byte}/swiftmind-ai-backend:${IMAGE_TAG:-latest}
     build: !reset null
 
   backend:
-    image: ghcr.io/${GHCR_OWNER:?Set GHCR_OWNER}/swiftmind-ai-backend:${IMAGE_TAG:-latest}
+    image: ghcr.io/${GHCR_OWNER:-priyanshu-dev-byte}/swiftmind-ai-backend:${IMAGE_TAG:-latest}
     build: !reset null
+    ports: !override
+      - "127.0.0.1:${BACKEND_PORT:-8000}:8000"
+    environment:
+      LLM_PROVIDER: "${LLM_PROVIDER:-gemini}"
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+      GEMINI_MODEL: "${GEMINI_MODEL:-gemini-3.5-flash-lite}"
+      GEMINI_TIMEOUT_SECONDS: "${GEMINI_TIMEOUT_SECONDS:-60}"
+      OLLAMA_EMBED_MODEL: "${OLLAMA_EMBED_MODEL:-nomic-embed-text}"
+      OLLAMA_LLM_MODEL: "${OLLAMA_LLM_MODEL:-qwen2.5:1.5b}"
+      ANTHROPIC_API_KEY: "${ANTHROPIC_API_KEY:-}"
+      ANTHROPIC_MODEL: "${ANTHROPIC_MODEL:-claude-3-5-haiku-latest}"
+      CORS_ORIGINS: "${CORS_ORIGINS:-http://localhost:3000}"
 
   frontend:
-    image: ghcr.io/${GHCR_OWNER:?Set GHCR_OWNER}/swiftmind-ai-frontend:${IMAGE_TAG:-latest}
+    image: ghcr.io/${GHCR_OWNER:-priyanshu-dev-byte}/swiftmind-ai-frontend:${IMAGE_TAG:-latest}
     build: !reset null
+    ports: !override
+      - "127.0.0.1:${FRONTEND_PORT:-3000}:8080"

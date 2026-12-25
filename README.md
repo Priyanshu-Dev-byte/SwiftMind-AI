@@ -1,5 +1,10 @@
 # SwiftMind AI
 
+[![CI/CD — Test & Publish Multi-Arch Images](https://github.com/Priyanshu-Dev-byte/SwiftMind-AI/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/Priyanshu-Dev-byte/SwiftMind-AI/actions/workflows/ci-cd.yml)
+[![Docker Multi-Arch](https://img.shields.io/badge/Docker-amd64%20%7C%20arm64-2496ED?logo=docker&logoColor=white)](https://github.com/Priyanshu-Dev-byte/SwiftMind-AI/pkgs/container/swiftmind-ai-backend)
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](backend/Dockerfile)
+[![License: MIT](https://img.shields.io/badge/Oracle%20Cloud-Always%20Free%20Ready-F80000?logo=oracle&logoColor=white)](docs/ORACLE_CLOUD_DEPLOYMENT.md)
+
 Production-ready, container-orchestrated **Retrieval-Augmented Generation (RAG)** assistant for the official **Swift Programming Language** documentation ([`swiftlang/swift-book`](https://github.com/swiftlang/swift-book) → [`docs.swift.org`](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/)).
 
 Built to demonstrate **CPU-only Docker engineering**, **multi-stage container optimization**, **graceful `HTTP 503` failover**, **grounded RAG with verifiable citations**, and **honest, reproducible benchmarking** on a 16 GB laptop (Intel Core i5-1135G7, Intel Iris Xe — no GPU required).
@@ -107,8 +112,18 @@ docker compose up --build -d
 ```
 Open **http://localhost:3000** (API docs: **http://localhost:8000/docs**).
 
-### 3. Second-machine pull-only deployment (GHCR)
-See [docs/deployment-ghcr.md](docs/deployment-ghcr.md) and [docker-compose.ghcr.yml](docker-compose.ghcr.yml) for Git commit SHA tagging, secret scanning, and deploying with zero source builds.
+### 3. Zero-Cost Cloud Deployment (Oracle Cloud Always Free · ARM64)
+Deploy at **\$0/month** on an Ubuntu `VM.Standard.A1.Flex` ARM64 VM with **prebuilt multi-arch GHCR images**, **Gemini primary LLM**, **local `nomic-embed-text` embeddings**, **optional Qwen (`OLLAMA_PULL_LLM=false`)**, **Nginx per-IP rate limiting**, **Caddy HTTPS + Basic Auth**, and rollback commands:
+- Step-by-step guide: [docs/ORACLE_CLOUD_DEPLOYMENT.md](docs/ORACLE_CLOUD_DEPLOYMENT.md)
+- Pull-only Compose override: [docker-compose.ghcr.yml](docker-compose.ghcr.yml)
+- Manual GHCR SHA-tag publish guide: [docs/deployment-ghcr.md](docs/deployment-ghcr.md)
+
+### 4. Automated CI/CD Pipeline (`.github/workflows/ci-cd.yml`)
+On every push and PR to `main`:
+1. **`backend-ci`**: `ruff check app tests` + `pytest -m "not integration" -v`
+2. **`frontend-ci`**: `npm ci` + `tsc && vite build`
+3. **`compose-and-security`**: validates both `docker-compose.yml` and `docker-compose.ghcr.yml` + scans tracked files for secret patterns
+4. **`publish-ghcr`** (`push` to `main` / manual dispatch only): builds & pushes **`linux/amd64` + `linux/arm64`** images via Buildx/QEMU to GHCR tagged with `<short-git-sha>` and `latest` using built-in `GITHUB_TOKEN` (no extra secrets required)
 
 ---
 
@@ -150,6 +165,7 @@ python scripts/test_qdrant_failover.py
 ## Portfolio Documentation
 - [PROJECT_AUDIT.md](PROJECT_AUDIT.md) — Full requirement-by-requirement live audit & risk register
 - [docs/decisions.md](docs/decisions.md) — 8 Architecture Decision Records (ADRs)
+- [docs/ORACLE_CLOUD_DEPLOYMENT.md](docs/ORACLE_CLOUD_DEPLOYMENT.md) — Beginner-friendly **\$0/month** Oracle Cloud Always Free (ARM64) deployment + Caddy HTTPS/Basic Auth + rollback
 - [docs/deployment-ghcr.md](docs/deployment-ghcr.md) — GHCR SHA-tagged publish & second-machine deploy guide
 - [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) — 3-minute live interview demo script
 - [docs/RESUME_BULLETS.md](docs/RESUME_BULLETS.md) — ATS-friendly résumé bullets from verified measurements
