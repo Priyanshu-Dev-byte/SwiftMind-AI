@@ -127,6 +127,54 @@ On every push and PR to `main`:
 
 ---
 
+## AWS Cloud Deployment
+
+SwiftMind AI was deployed on Amazon EC2 using prebuilt multi-architecture Docker images from GitHub Container Registry (GHCR).
+
+### Deployment Environment
+
+| Component | Configuration |
+| :--- | :--- |
+| Cloud Provider | AWS |
+| Region | ap-south-1 (Mumbai) |
+| Instance | `m7i-flex.large` |
+| Operating System | Amazon Linux 2023 |
+| CPU | 2 vCPUs |
+| RAM | 8 GB |
+| Container Runtime | Docker |
+| Orchestration | Docker Compose |
+| CI/CD | GitHub Actions |
+| Registry | GitHub Container Registry |
+
+### Deployment Evidence
+
+#### AWS EC2 Instance
+![AWS EC2](docs/screenshots/aws-ec2.png)
+
+#### Healthy Docker Containers
+![Docker](docs/screenshots/docker-containers.png)
+
+#### GitHub Actions Pipeline
+![CI/CD](docs/screenshots/github-actions.png)
+
+#### Application Interface
+![SwiftMind AI](docs/screenshots/frontend.png)
+
+#### Gemini Response with Citations
+![Gemini Response](docs/screenshots/gemini-response.png)
+
+### Deployment Status
+
+Successfully deployed on AWS EC2 with healthy application containers and completed document ingestion.
+
+The EC2 instance is stopped when not in use to conserve AWS credits.
+
+### Demo Video
+
+[Watch Project Demonstration](YOUR_VIDEO_LINK)
+
+---
+
 ## API Reference
 
 | Endpoint | Method | Purpose |
@@ -174,8 +222,7 @@ python scripts/test_qdrant_failover.py
 ---
 
 ## Known Limitations & Honest Notes
-1. **Automated UI screenshots**: Not captured because Chrome remote debugging (`DevToolsActivePort`) was unavailable on the host; capture manually at `http://localhost:3000`.
-2. **`qwen2.5:1.5b` local tradeoffs**: High latency on CPU (`~75 s`), `0/5` inline `[n]` citation markers, and one factual inversion on structs vs. classes. Keep `gemini-3.5-flash-lite` (or Claude) as default for production fidelity.
-3. **`gemini-3.8-flash` transient `504`**: Returned upstream `HTTP 504` on free-tier tests; `gemini-3.5-flash-lite` is reliable and fast (`4.2 s` mean).
-4. **Upstream container hardening**: `qdrant/qdrant:v1.13.6` runs as `0:0` and `ollama/ollama:0.6.8` weighs `5.2 GB` (bundled GPU libraries unused on CPU host).
-5. **Local `.env` key hygiene**: Always keep `.env` gitignored and rotate any API key pasted into chat or logs.
+1. **`qwen2.5:1.5b` local tradeoffs**: High latency on CPU (`~75 s`), `0/5` inline `[n]` citation markers, and one factual inversion on structs vs. classes. Keep `gemini-3.5-flash-lite` (or Claude) as default for production fidelity.
+2. **`gemini-3.8-flash` transient `504`**: Returned upstream `HTTP 504` on free-tier tests; `gemini-3.5-flash-lite` is reliable and fast (`4.2 s` mean).
+3. **Upstream container hardening**: `qdrant/qdrant:v1.13.6` runs as `0:0` and `ollama/ollama:0.6.8` weighs `5.2 GB` (bundled GPU libraries unused on CPU host).
+4. **Local `.env` key hygiene**: Always keep `.env` gitignored and rotate any API key pasted into chat or logs.
